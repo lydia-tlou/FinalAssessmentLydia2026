@@ -10,7 +10,7 @@ public class HomePage {
     static WebDriver driver;
 
     static By homeScreen_xpath = By.xpath("//button[@class='nav-item active']/span[contains(text(),'Home')]");
-    static By mainLoginButton_xpath = By.xpath("//div[contains(@class,'nav-user-section')]/button[contains(.,'Login')]");
+    static By mainLoginButton_xpath = By.cssSelector("button.user-pill");
 
     public HomePage(WebDriver driver){
         this.driver = driver;

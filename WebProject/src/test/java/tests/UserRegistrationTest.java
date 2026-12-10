@@ -8,7 +8,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import pages.HomePage;
-import pages.LoginPage;
+import testdata.TestData;
 
 import java.time.Duration;
 
@@ -54,7 +54,9 @@ public class UserRegistrationTest {
             String firstName = "Leago";
             String lastName = "Maja";
             String email = "leago" + System.currentTimeMillis() + "@gmail.com";
+            TestData.newUserEmail = email;
             String password = "Test@12345";
+            TestData.newUserPassword = password;
 
             //Enter registration details
             firstNameField.sendKeys(firstName);

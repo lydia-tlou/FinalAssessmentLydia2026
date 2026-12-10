@@ -21,6 +21,9 @@ public class BrowserFactory {
             ChromeOptions options = new ChromeOptions();
 
             options.addArguments("--incognito");
+            if ("true".equalsIgnoreCase(System.getenv("CI"))) {
+                options.addArguments("--headless=new");
+            }
            // options.addArguments("--headless=new");
             options.addArguments("--no-sandbox");
             options.addArguments("--disable-dev-shm-usage");

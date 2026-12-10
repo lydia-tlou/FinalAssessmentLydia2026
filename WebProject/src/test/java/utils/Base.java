@@ -3,9 +3,11 @@ package utils;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.annotations.BeforeClass;
+import pages.AdminPage;
 import pages.HomePage;
 import pages.LoginPage;
 import java.time.Duration;
+
 
 
 public class Base {
@@ -16,6 +18,7 @@ public class Base {
 
     public  HomePage homePage;
     public  LoginPage loginPage;
+    public AdminPage adminPage;
 
 
 
@@ -27,6 +30,7 @@ public class Base {
 
         homePage = new HomePage(driver);
         loginPage = new LoginPage(driver, wait);
+        adminPage = new AdminPage(driver, wait);
 
 
     }
