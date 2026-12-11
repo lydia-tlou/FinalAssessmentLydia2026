@@ -26,6 +26,7 @@ public class BrowserFactory {
             if ("true".equalsIgnoreCase(System.getenv("CI"))) {
                 options.addArguments("--headless=new");
                 options.addArguments("--no-sandbox");
+                options.addArguments("--disable-gpu");
                 options.addArguments("--disable-dev-shm-usage");
 
                 driver = new ChromeDriver(options);
