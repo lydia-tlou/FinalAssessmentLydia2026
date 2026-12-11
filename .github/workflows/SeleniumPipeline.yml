@@ -30,10 +30,21 @@ jobs:
       - name: Configure Maven Mirror
         run: |
           mkdir -p ~/.m2
-          echo '<settings><mirrors><mirror><id>google</id><mirrorOf>google</mirrorOf><url>https://googleapis.com</url></mirror></mirrors></settings>' > ~/.m2/settings.xml
+          cat > ~/.m2/settings.xml <<'EOF' 
+          <settings>
+          <mirrors>
+          <mirror>
+          <id>google-maven-central</id>
+          <name>Google Maven Central Mirror</name>
+          <url>https://maven-central.storage-download.googleapis.com/maven2/</url>
+          <mirrorOf>central</mirrorOf>
+          </mirror>
+          </mirrors>
+          </settings>
+          EOF
 
-      - name: Rub Maven tests
+      - name: Run Maven tests
         working-directory: ./WebProject
-        run: mvn -B test
+        run: mvn -B -U -s ~/.m2/settings.xml test
 
 
