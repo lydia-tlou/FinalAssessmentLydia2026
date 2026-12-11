@@ -22,12 +22,18 @@ jobs:
             distribution: 'temurin'
             java-version: '21'
             cache: 'maven'
+            cache-dependency-path: 'WebProject/pom.xml'
 
       - name: Set up Chrome
         uses: browser-actions/setup-chrome@v1
 
+      - name: Configure Maven Mirror
+        run: |
+          mkdir -p ~/.m2
+          echo '<settings><mirrors><mirror><id>google</id><mirrorOf>google</mirrorOf><url>https://googleapis.com</url></mirror></mirrors></settings>' > ~/.m2/settings.xml
+
       - name: Rub Maven tests
         working-directory: ./WebProject
-        run: mvn clean test
+        run: mvn -B test
 
 
