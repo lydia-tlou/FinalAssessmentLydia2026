@@ -27,6 +27,9 @@ jobs:
       - name: Set up Chrome
         uses: browser-actions/setup-chrome@v1
 
+      - name: set up ChromeDriver
+        uses: nanasess/setup-chromedriver@v2
+
       - name: Configure Maven Mirror
         run: |
           mkdir -p ~/.m2
