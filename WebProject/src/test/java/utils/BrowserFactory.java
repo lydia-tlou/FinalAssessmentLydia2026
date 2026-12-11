@@ -14,43 +14,59 @@ public class BrowserFactory {
 
     static WebDriver driver;
 
-    public static WebDriver launchBrowser(String browserChoice, String url){
+    public static WebDriver launchBrowser(String browserChoice, String url) {
 
-        if ("Chrome".equalsIgnoreCase(browserChoice)){
+        if ("Chrome".equalsIgnoreCase(browserChoice)) {
+
 
             ChromeOptions options = new ChromeOptions();
 
             options.addArguments("--incognito");
+
             if ("true".equalsIgnoreCase(System.getenv("CI"))) {
                 options.addArguments("--headless=new");
+                options.addArguments("--no-sandbox");
+                options.addArguments("--disable-dev-shm-usage");
+
+                driver = new ChromeDriver(options);
+
+            } else if ("Firefox".equalsIgnoreCase(browserChoice)) {
+                driver = new FirefoxDriver();
+
+            } else if ("Safari".equalsIgnoreCase(browserChoice)) {
+                driver = new SafariDriver();
+
+            } else {
+                driver = new EdgeDriver();
             }
-           // options.addArguments("--headless=new");
-            options.addArguments("--no-sandbox");
-            options.addArguments("--disable-dev-shm-usage");
 
-            driver = new ChromeDriver(options);
+            driver.manage().window().maximize();
 
-        }else if ("Firefox".equalsIgnoreCase(browserChoice)){
-            driver = new FirefoxDriver();
+            driver.get(url);
 
-        }else if ("Safari".equalsIgnoreCase(browserChoice)){
-            driver = new SafariDriver();
+            System.out.println("Current URL: " + driver.getCurrentUrl());
 
-        }else {
-            driver = new EdgeDriver();
+            System.out.println("Page title: " + driver.getTitle());
+
+            System.out.println("Page source: " + driver.getPageSource());
+
+            driver.manage().window().setSize(new Dimension(1920, 1080));
+
+            driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(15));
         }
-
-        driver.manage().window().maximize();
-        driver.get(url);
-        System.out.println("Current URL: " + driver.getCurrentUrl());
-        System.out.println("Page title: " + driver.getTitle());
-        System.out.println("Page source: " + driver.getPageSource());
-        driver.manage().window().setSize(new Dimension(1920,1080));
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(15));
 
 
         return driver;
     }
 
+
 }
+
+
+
+
+
+
+
+
 

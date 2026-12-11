@@ -1,0 +1,9 @@
+tests\NewUserLoginTest.class
+pages\LoginPage.class
+testdata\TestData.class
+utils\Base.class
+utils\BrowserFactory.class
+pages\HomePage.class
+tests\AdminLoginTest.class
+pages\AdminPage.class
+tests\UserRegistrationTest.class
