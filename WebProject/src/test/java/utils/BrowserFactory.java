@@ -23,12 +23,13 @@ public class BrowserFactory {
 
             options.addArguments("--incognito");
 
-            if ("true".equalsIgnoreCase(System.getenv("CI"))) {
+            if ("true".equalsIgnoreCase(System.getenv("GITHUB_ACTIONS"))) {
                 options.addArguments("--headless=new");
                 options.addArguments("--no-sandbox");
                 options.addArguments("--disable-gpu");
                 options.addArguments("--disable-dev-shm-usage");
                 options.addArguments("--window-size=1920,1080");
+            }
 
                 driver = new ChromeDriver(options);
 
@@ -55,7 +56,7 @@ public class BrowserFactory {
             driver.manage().window().setSize(new Dimension(1920, 1080));
 
             driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(15));
-        }
+
 
 
         return driver;
