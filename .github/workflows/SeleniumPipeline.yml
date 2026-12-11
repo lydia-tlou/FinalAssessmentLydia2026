@@ -25,7 +25,7 @@ jobs:
         uses: browser-actions/setup-chrome@v1
 
       - name: Rub Maven tests
-        working directory: WebProject
-        run: mvn test
+        working-directory: ./WebProject
+        run: mvn clean test
 
 
